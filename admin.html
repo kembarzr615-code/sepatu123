@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#242422"><meta name="robots" content="noindex,nofollow"><title>Admin — Tambah Foto Produk · Czeni Shoes</title><link rel="icon" href="assets/images/Logo.jpeg"><link rel="stylesheet" href="assets/css/style.css"><script src="assets/js/admin.js" defer></script>
+<style>
+.admin-page{min-height:100vh;background:var(--paper)}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 7.4%;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:4}
+.admin-top .brand img{width:120px;height:46px;object-fit:contain;display:block;background:#050505;border-radius:6px}
+.admin-top a.back{font-size:11px;letter-spacing:.08em;color:#55524b;border-bottom:1px solid #d9d4c8;padding-bottom:5px}
+.admin-top a.back:hover{color:var(--gold);border-color:var(--gold)}
+.admin{padding-top:44px;padding-bottom:80px}
+.admin-intro h1{font:400 clamp(30px,3.6vw,44px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 12px}
+.admin-intro p{max-width:660px;color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 6px}
+.server-hint{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#111;color:#e8e3d9;border-radius:999px;padding:9px 16px;font:11px Consolas,monospace}
+.server-hint b{color:#e2c17e;font-weight:600}
+.admin-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:34px;align-items:start}
+.admin-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.admin-panel h2{font:400 22px Georgia,serif;margin:0 0 4px}
+.admin-panel .hint{font-size:11px;color:#8c887f;line-height:1.7;margin:0 0 20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8c887f;font-weight:700;margin-bottom:7px}
+.field input[type=text],.field input[type=number],.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;font-size:13px;background:#fbfaf8;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);outline-offset:1px;background:#fff}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.file-drop{display:flex;align-items:center;gap:14px;border:1px dashed #cfc9bd;border-radius:12px;padding:14px;background:#fbfaf8}
+.file-drop input[type=file]{font-size:11px;color:#6d685e}
+.file-drop .thumb{width:64px;height:64px;border-radius:8px;background:#f1efe9 center/cover no-repeat;flex:none;border:1px solid var(--line)}
+.file-note{font-size:10px;color:#8c887f;line-height:1.6;margin-top:8px}
+.actions-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.admin-panel .button{font-size:11px;padding:14px 20px;cursor:pointer;border:0}
+.admin-panel .button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.admin-panel .button.ghost:hover{background:#f3f1eb;box-shadow:none;transform:none}
+.admin-panel .button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.status{font-size:12px;line-height:1.7;margin-top:16px;min-height:20px;color:#55524b}
+.status.ok{color:#2f6b46}
+.status.err{color:#a33b2f}
+.preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+.preview-empty{border:1px dashed #d8d3c8;border-radius:12px;padding:34px 20px;text-align:center;color:#9a958b;font-size:12px;line-height:1.7;background:#fbfaf8;margin:0}
+.list{margin-top:34px}
+.list-empty{font-size:12px;color:#8c887f;background:#fbfaf8;border:1px dashed #d8d3c8;border-radius:12px;padding:22px;text-align:center}
+.list-items{display:grid;gap:10px}
+.list-item{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.list-item .q-thumb{width:52px;height:52px;border-radius:8px;background:#f1efe9 center/cover no-repeat;flex:none;border:1px solid var(--line)}
+.list-item .q-info{flex:1;min-width:0}
+.list-item .q-info strong{display:block;font-size:13px;color:#272621;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list-item .q-info span{font-size:10px;color:#8c887f}
+.list-item a.open{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#86612d;border-bottom:1px solid #d9d4c8;padding-bottom:3px}
+.list-item a.open:hover{color:#5e421d;border-color:#5e421d}
+.list-item button{border:1px solid var(--line);background:#fbfaf8;border-radius:8px;padding:9px 12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;color:#55524b}
+.list-item button:hover{background:#a33b2f;border-color:#a33b2f;color:#fff}
+@media(max-width:900px){.admin-cols{grid-template-columns:1fr}.admin-top{padding:14px 5.5%}.admin{padding-left:5.5%;padding-right:5.5%}}
+</style>
+</head>
+<body class="admin-page">
+<header class="admin-top">
+  <a class="brand" href="index.html"><img src="assets/images/Logo.jpeg" alt="Czeni Shoes"></a>
+  <a class="back" href="index.html">Lihat halaman toko ↗</a>
+</header>
+
+<main class="admin wrap">
+  <section class="admin-intro">
+    <p class="eyebrow">ADMIN CZENI · TAMBAH FOTO</p>
+    <h1>Upload foto, langsung tayang.</h1>
+    <p>Isi data produk, pilih foto, tekan <strong>Simpan ke katalog</strong>. Foto disimpan ke <code>assets/images/</code> dan produk langsung muncul di <code>index.html</code> — tanpa salin kode.</p>
+    <span class="server-hint">Jalankan dulu: <b>node server.js</b></span>
+  </section>
+
+  <div class="admin-cols">
+    <form class="admin-panel" id="product-form" novalidate>
+      <h2>Data produk</h2>
+      <p class="hint">Kolom bertanda * wajib diisi.</p>
+
+      <div class="field">
+        <label for="p-name">Nama produk *</label>
+        <input id="p-name" name="name" type="text" placeholder="contoh: Sepatu Tenis Czeni" autocomplete="off" required>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="p-price">Harga (Rp) *</label>
+          <input id="p-price" name="price" type="number" min="0" step="1000" placeholder="175000" required>
+        </div>
+        <div class="field">
+          <label for="p-category">Kategori *</label>
+          <select id="p-category" name="category">
+            <option value="sneakers">Sneakers</option>
+            <option value="kulit">Sepatu kulit</option>
+            <option value="formal">Formal &amp; sekolah</option>
+            <option value="aktivitas">Aktivitas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="p-desc">Deskripsi singkat</label>
+        <input id="p-desc" name="desc" type="text" placeholder="contoh: Kasual · Nyaman dipakai" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="p-badge">Label foto (pojok kiri atas)</label>
+        <input id="p-badge" name="badge" type="text" placeholder="contoh: Pilihan harian" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="p-alt">Teks alternatif foto (alt)</label>
+        <input id="p-alt" name="alt" type="text" placeholder="otomatis dari nama produk" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="p-photo">Foto produk *</label>
+        <div class="file-drop">
+          <span class="thumb" id="thumb" aria-hidden="true"></span>
+          <input id="p-photo" name="photo" type="file" accept="image/*">
+        </div>
+        <p class="file-note" id="file-note">Format JPG/PNG/WebP, maksimal 6 MB. Foto otomatis dikompres sebelum diunggah.</p>
+      </div>
+
+      <div class="actions-row">
+        <button class="button" type="submit" id="save-btn">Simpan ke katalog <b>↗</b></button>
+        <button class="button ghost" type="button" id="reset-form">Isi ulang</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="admin-side">
+      <section class="admin-panel">
+        <h2>Pratinjau</h2>
+        <p class="hint">Tampilan kartu persis seperti di katalog.</p>
+        <div class="preview-grid" id="preview-grid">
+          <p class="preview-empty">Belum ada produk.<br>Isi form di samping untuk melihat pratinjau.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="admin-panel list">
+    <h2>Produk dari admin</h2>
+    <p class="hint">Tersimpan di <code>data/products.json</code>. Produk tampil di katalog setelah halaman katalog di-refresh.</p>
+    <div class="list-items" id="list-items"></div>
+    <p class="list-empty" id="list-empty">Belum ada produk dari admin.</p>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
